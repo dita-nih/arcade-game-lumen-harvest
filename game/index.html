@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LUMEN HARVEST — Neon Arcade</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720"></canvas>
+  <div id="hud">
+    <div id="hud-lives" class="hud-corner left">
+      <span class="hud-label">LIVES</span>
+      <span id="lives-icons">◆ ◆ ◆</span>
+      <span id="shield-badge" class="hidden">SHIELD</span>
+    </div>
+    <div id="hud-score" class="hud-top-center">
+      <span class="hud-label">SCORE</span>
+      <span id="score-num">0</span>
+      <span id="combo-badge" class="hidden">COMBO ×<span id="combo-num">2</span></span>
+    </div>
+    <div id="hud-wave" class="hud-corner right">
+      <span class="hud-label">WAVE</span>
+      <span id="wave-num">1</span>
+    </div>
+    <div id="hud-sub">
+      <span id="orbs-label">ORBS <span id="orbs-num">0</span></span>
+      <span id="toast"></span>
+    </div>
+  </div>
+  <div id="overlay-title" class="overlay">
+    <h1>LUMEN<br>HARVEST</h1>
+    <p class="tagline">Harvest the light. Dodge the dark.</p>
+    <p class="howto">WASD / arrows — fly &nbsp;·&nbsp; Mouse — aim &nbsp;·&nbsp; Click / Space — fire<br>
+    Collect glowing orbs to charge your combo. Blast drifters and mines.<br>
+    Clear each wave to advance. Three lives. No second chances.</p>
+    <button id="btn-start">START HARVEST</button>
+    <p class="keys">P pause &nbsp;·&nbsp; H help &nbsp;·&nbsp; M mute</p>
+  </div>
+  <div id="overlay-help" class="overlay hidden">
+    <h2>HOW TO PLAY</h2>
+    <p>Fly your harvester with <b>WASD</b> or <b>arrow keys</b>. Aim with the
+    <b>mouse</b>, hold <b>click</b> or <b>Space</b> to fire your pulse cannon.</p>
+    <p><b>Orbs</b> — fly through glowing orbs to collect them. Chain pickups
+    quickly to raise your combo multiplier (up to ×5).</p>
+    <p><b>Drifters</b> chase you. <b>Spinners</b> fire slow plasma.
+    <b>Mines</b> drift and explode. Shooting enemies scores points; orbs
+    charge the combo that multiplies everything.</p>
+    <p><b>Power-ups</b> drop from destroyed enemies: <b>Shield</b> (blocks one
+    hit), <b>Rapid</b> (faster fire), <b>Life</b> (rare, +1 life).</p>
+    <p>Clear every enemy in a wave to advance. Each wave is faster and denser.
+    Lose all 3 lives and the harvest ends.</p>
+    <button id="btn-close-help">CLOSE</button>
+  </div>
+  <div id="overlay-pause" class="overlay hidden">
+    <h2>PAUSED</h2>
+    <p>Press P to resume.</p>
+    <button id="btn-resume">RESUME</button>
+  </div>
+  <div id="overlay-gameover" class="overlay hidden">
+    <h2>HARVEST OVER</h2>
+    <p class="final-line">FINAL SCORE</p>
+    <p id="final-score">0</p>
+    <p id="final-wave">Reached wave 1 · 0 orbs harvested</p>
+    <p id="final-best">Best this session: 0</p>
+    <button id="btn-retry">HARVEST AGAIN</button>
+  </div>
+  <div id="test-marker" data-ready="false">LUMEN-HARVEST-READY</div>
+</div>
+<script src="src/audio.js"></script>
+<script src="src/world.js"></script>
+<script src="src/player.js"></script>
+<script src="src/enemies.js"></script>
+<script src="src/items.js"></script>
+<script src="src/ui.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
